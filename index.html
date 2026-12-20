@@ -6,11 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Minhas Finanças">
-<link rel="apple-touch-icon" href="icon.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="icon.png?v=2">
-<link rel="icon" type="image/png" href="icon.png?v=2">
-<title>Minhas Finanças v12</title>
-<title>Minhas Finanças v12</title>
+<title>Minhas Finanças v13</title>
 <style>
 :root{--bg:#f2f5f7;--card:#fff;--tx:#1e2a32;--mut:#7a8892;--pri:#00a99d;--pri2:#0a7f9c;--ok:#12a36b;--bad:#e5484d;--bd:#e4eaee;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10171b;--card:#1a2328;--tx:#e8eef1;--mut:#8fa0aa;--pri:#1fc7b8;--pri2:#1a8fb0;--ok:#3ccf91;--bad:#ff7c80;--bd:#27333a;color-scheme:dark}}
@@ -268,7 +264,7 @@ prev(){const P=prevCalc(),tk=ticket();
  let run=P.saldo,rows='';for(let i=0;i<14;i++){const d=addD(P.t,i),inn=sum(S.tx.filter(x=>x.type==='r'&&!x.paid&&(i?x.date===d:x.date<=d)))+sum(S.ag.filter(a=>a.st==='ag'&&a.date===d)),out=sum(S.tx.filter(x=>x.type==='d'&&!x.paid&&!x.card&&(i?x.date===d:x.date<=d)));run+=inn-out;rows+=`<div class="r"><div style="flex:1"><div style="text-transform:capitalize">${wkl(d)}</div><div class="mut">${inn?'+'+fmt(inn)+' ':''}${out?'−'+fmt(out):''}</div></div><b class="${run<0?'bad':''}">${fmt(run)}</b></div>`}
  return blk('Esta semana (até '+dfmt(P.wk)+')',P.w)+blk('Até o fim do mês ('+dfmt(P.eom)+')',P.m)+(P.over?`<div class="c"><div class="mut">Já incluí ${fmt(P.over)} de contas atrasadas nas duas previsões.</div></div>`:'')+(P.pend?`<div class="c"><div class="mut">⚠️ ${P.pend} atendimento(s) de dias passados ainda sem baixa na agenda. Marque como atendido ou cancelado para a previsão ficar certa.</div></div>`:'')+`<div class="c"><h3>Dia a dia: saldo previsto (14 dias)</h3>${rows}</div>`},
 contas(){const s=[['acc','Contas'],['card','Cartões'],['loan','Empréstimos'],['coin','Coin / Pix']];return '<div class="seg" style="overflow-x:auto">'+s.map(x=>'<button class="'+(atab===x[0]?'on':'')+'" style="white-space:nowrap" onclick="atab=\''+x[0]+'\';draw()">'+x[1]+'</button>').join('')+'</div>'+(atab==='loan'||atab==='coin'?planView(atab):views[atab]())},
-more(){return '<div class="c">'+[['plan','🎯','Planejamento (orçamento e metas)'],['prev','🔮','Previsão de saldo'],['rep','📊','Relatórios'],['cats','🏷️','Categorias'],['exp','💾','Exportar backup (.json)'],['imp','📂','Importar backup (.json)'],['cor','🎨','Cor do aplicativo'],['theme','🌓','Tema (claro/escuro)']].map(x=>'<div class="r" onclick="'+(x[0]==='theme'?'theme()':x[0]==='cor'?'cor()':x[0]==='exp'?'exportData()':x[0]==='imp'?'importData()':'tab=\''+x[0]+'\';draw()')+'"><div class="ic" style="background:var(--bg)">'+x[1]+'</div><div>'+x[2]+'</div><span class="mut">›</span></div>').join('')+'</div>'},
+more(){return '<div class="c">'+[['plan','🎯','Planejamento (orçamento e metas)'],['prev','🔮','Previsão de saldo'],['rep','📊','Relatórios'],['cats','🏷️','Categorias'],['exp','💾','Exportar backup (.json)'],['imp','📂','Importar backup (.json)'],['cor','🎨','Cor do aplicativo'],['theme','🌓','Tema (claro/escuro)'],['rst','🧨','Apagar todos os dados (formatar do zero)']].map(x=>'<div class="r" onclick="'+(x[0]==='theme'?'theme()':x[0]==='cor'?'cor()':x[0]==='exp'?'exportData()':x[0]==='imp'?'importData()':x[0]==='rst'?'resetAllData()':'tab=\''+x[0]+'\';draw()')+'"><div class="ic" style="background:var(--bg)">'+x[1]+'</div><div>'+(x[0]==='rst'?'<b class="bad">'+x[2]+'</b>':x[2])+'</div><span class="mut">›</span></div>').join('')+'</div>'}},
 acc(){return '<div class="c">'+(S.acc.map(a=>'<div class="r"><div class="ic" style="background:var(--bg)">🏦</div><div>'+esc(a.name)+'</div><b>'+fmt(bal(a))+'</b><button class="x" onclick="delA(\''+a.id+'\')">✕</button></div>').join('')||'<span class="mut">Nenhuma conta.</span>')+'</div><button class="btn" onclick="newAcc()">+ Nova conta</button> <button class="btn o" onclick="addTx(\'t\')">Transferir</button>'},
 rep(){const by={};exp(cur).forEach(t=>by[t.cat]=(by[t.cat]||0)+t.v);const tot=sum(exp(cur))||1,ib={};inc(cur).forEach(t=>ib[t.cat]=(ib[t.cat]||0)+t.v);
  const blk=(h,o,t)=>'<div class="c"><h3>'+h+'</h3>'+(Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div style="padding:6px 0"><div style="display:flex;justify-content:space-between"><span>'+cat(k).ic+' '+esc(cat(k).n)+'</span><span>'+fmt(v)+' · '+Math.round(v/t*100)+'%</span></div><div class="bar"><i style="width:'+v/t*100+'%;background:'+col(k)+'"></i></div></div>').join('')||'<span class="mut">Sem dados.</span>')+'</div>';
@@ -286,12 +282,14 @@ function openMoreMenu(){
   ['imp','📂','Importar backup (.json)'],
   ['mob','📥','Importar planilha Mobills (.csv)'],
   ['cor','🎨','Cor do aplicativo'],
-  ['theme','🌓','Tema (claro/escuro)']
+  ['theme','🌓','Tema (claro/escuro)'],
+  ['rst','🧨','Apagar todos os dados (formatar do zero)']
  ];
  const d=sheet('<b>Mais opções</b>'+items.map(x=>'<button class="big" data-m="'+x[0]+'"><span class="ic" style="background:var(--card)">'+x[1]+'</span>'+x[2]+'</button>').join(''));
  d.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
   const k=b.dataset.m;d.remove();
   if(k==='theme')theme();
+  else if(k==='rst')resetAllData();
   else if(k==='cor')cor();
   else if(k==='exp')exportData();
   else if(k==='imp')importData();
@@ -312,6 +310,17 @@ function draw(){S.plans=S.plans||[];S.cli=S.cli||[];S.svc=S.svc||[];S.ag=S.ag||[
  $('#nav').innerHTML=NAV.map(n=>n==='fab'?'<button class="fab" onclick="fab()">+</button>':'<button class="'+(n[0]===main?'on':'')+'" onclick="tab=\''+n[0]+'\';draw();scrollTo(0,0)"><span>'+n[1]+'</span>'+n[2]+'</button>').join('');
  $('#v').innerHTML=(['rep','cats','plan','prev'].includes(tab)?'<button class="btn o" style="margin-bottom:10px" onclick="tab=\'more\';draw()">‹ Voltar</button>':'')+views[tab]();
 }
+function resetAllData(){
+ if(!confirm('Apagar TODOS os dados (contas, lançamentos, cartões, agenda, clientes e serviços) e voltar do zero?'))return;
+ if(!confirm('Tem certeza absoluta? Isso não pode ser desfeito. Faça um backup .json antes se precisar.'))return;
+ S=def();
+ S.plans=[];S.cli=[];S.svc=[];S.ag=[];
+ try{localStorage.removeItem('fin')}catch(e){}
+ tab='home';gtab='day';atab='acc';ptab='bud';cur=today().slice(0,7);
+ save();
+ alert('Aplicativo formatado do zero.');
+}
+
 function exportData(){
  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-financas-'+today()+'.json';a.click();
