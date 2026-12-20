@@ -6,7 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Minhas Finanças">
-<title>Minhas Finanças v13</title>
+<link rel="apple-touch-icon" href="icon.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="icon.png?v=2">
+<link rel="icon" type="image/png" href="icon.png?v=2">
+<title>Minhas Finanças v14</title>
 <style>
 :root{--bg:#f2f5f7;--card:#fff;--tx:#1e2a32;--mut:#7a8892;--pri:#00a99d;--pri2:#0a7f9c;--ok:#12a36b;--bad:#e5484d;--bd:#e4eaee;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10171b;--card:#1a2328;--tx:#e8eef1;--mut:#8fa0aa;--pri:#1fc7b8;--pri2:#1a8fb0;--ok:#3ccf91;--bad:#ff7c80;--bd:#27333a;color-scheme:dark}}
@@ -133,7 +136,7 @@ const C=(n,t,ic)=>({id:uid(),n,t,ic});
 const def=()=>({acc:[{id:'a1',name:'Carteira',ini:0}],card:[],tx:[],bud:{},goals:[],
 cat:[C('Salário','r','💼'),C('Rendimentos','r','📈'),C('Outras receitas','r','💰'),C('Alimentação','d','🍽️'),C('Moradia','d','🏠'),C('Transporte','d','🚗'),C('Saúde','d','💊'),C('Lazer','d','🎉'),C('Educação','d','🎓'),C('Compras','d','🛍️'),C('Contas','d','🧾'),C('Outros','d','🏷️')]});
 let S=def();
-try{const l=localStorage.getItem('fin');if(l)S=JSON.parse(l)}catch(e){}
+try{const l=localStorage.getItem('fin');if(l){const p=JSON.parse(l);if(p&&typeof p==='object'){S=Object.assign(def(),p);if(!Array.isArray(S.acc)||!S.acc.length)S.acc=def().acc;if(!Array.isArray(S.cat)||!S.cat.length)S.cat=def().cat;if(!Array.isArray(S.tx))S.tx=[];if(!Array.isArray(S.card))S.card=[];if(!Array.isArray(S.goals))S.goals=[];if(!S.bud||typeof S.bud!=='object')S.bud={};}}}catch(e){S=def()}
 try{const th=localStorage.getItem('fin_th');if(th)document.documentElement.dataset.theme=th}catch(e){}
 try{const cc=localStorage.getItem('fin_cor');if(cc)document.documentElement.dataset.color=cc}catch(e){}
 function save(){try{localStorage.setItem('fin',JSON.stringify(S))}catch(e){$('#st').textContent='Aviso: armazenamento local bloqueado neste visualizador.'}draw()}
@@ -304,7 +307,7 @@ function renderCliList(){
  const list=S.cli.filter(c=>!q||norm(c.name).includes(q)||norm(c.phone).includes(q));
  box.innerHTML=list.map(c=>{const o=S.ag.filter(a=>a.cli===c.id&&a.st==='ok');return `<div class="r" onclick="cliMenu('${c.id}')">${avatar(c.name)}<div><div class="t">${esc(c.name)}</div><div class="mut">${o.length} atendimento(s)${c.phone?' · '+esc(c.phone):''}</div></div><b>${fmt(sum(o))}</b></div>`}).join('')||`<span class="mut">${q?'Nenhuma cliente encontrada para "'+esc(cliSearch)+'".':'Nenhuma cliente cadastrada.'}</span>`;
 }
-function draw(){S.plans=S.plans||[];S.cli=S.cli||[];S.svc=S.svc||[];S.ag=S.ag||[];const main=['rep','cats','plan','prev'].includes(tab)?'more':tab;
+function draw(){if(!S||typeof S!=='object')S=def();S.acc=Array.isArray(S.acc)&&S.acc.length?S.acc:def().acc;S.cat=Array.isArray(S.cat)&&S.cat.length?S.cat:def().cat;S.tx=Array.isArray(S.tx)?S.tx:[];S.card=Array.isArray(S.card)?S.card:[];S.goals=Array.isArray(S.goals)?S.goals:[];S.bud=S.bud&&typeof S.bud==='object'?S.bud:{};S.plans=S.plans||[];S.cli=S.cli||[];S.svc=S.svc||[];S.ag=S.ag||[];const main=['rep','cats','plan','prev'].includes(tab)?'more':tab;
  $('#mes').textContent=mlabel(cur);
  const tb=S.acc.reduce((s,a)=>s+bal(a),0);$('#sl').textContent='Saldo atual em contas';$('#sv').textContent=fmt(tb);{const pm=prevCalc().m.proj;$('#sp').textContent=(pm<0?'⚠️ ':'📈 ')+'Previsto até o fim do mês: '+fmt(pm)}
  $('#nav').innerHTML=NAV.map(n=>n==='fab'?'<button class="fab" onclick="fab()">+</button>':'<button class="'+(n[0]===main?'on':'')+'" onclick="tab=\''+n[0]+'\';draw();scrollTo(0,0)"><span>'+n[1]+'</span>'+n[2]+'</button>').join('');
@@ -588,5 +591,6 @@ function dep(id){modal('Guardar valor',[{k:'v',l:'Valor (R$)',t:'number'}],o=>{S
 function delG(id){if(!confirm('Excluir esta meta?'))return;S.goals=S.goals.filter(g=>g.id!==id);save()}
 draw();
 </script>
+<script>document.body.classList.remove('lock');document.body.style.top='';</script>
 </body>
 </html>
