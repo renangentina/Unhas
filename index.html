@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icon.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icon.png?v=2">
 <link rel="icon" type="image/png" href="icon.png?v=2">
-<title>Minhas Finanças v15</title>
+<title>Minhas Finanças</title>
 <style>
 :root{--bg:#f2f5f7;--card:#fff;--tx:#1e2a32;--mut:#7a8892;--pri:#00a99d;--pri2:#0a7f9c;--ok:#12a36b;--bad:#e5484d;--bd:#e4eaee;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10171b;--card:#1a2328;--tx:#e8eef1;--mut:#8fa0aa;--pri:#1fc7b8;--pri2:#1a8fb0;--ok:#3ccf91;--bad:#ff7c80;--bd:#27333a;color-scheme:dark}}
@@ -267,7 +267,7 @@ prev(){const P=prevCalc(),tk=ticket();
  let run=P.saldo,rows='';for(let i=0;i<14;i++){const d=addD(P.t,i),inn=sum(S.tx.filter(x=>x.type==='r'&&!x.paid&&(i?x.date===d:x.date<=d)))+sum(S.ag.filter(a=>a.st==='ag'&&a.date===d)),out=sum(S.tx.filter(x=>x.type==='d'&&!x.paid&&!x.card&&(i?x.date===d:x.date<=d)));run+=inn-out;rows+=`<div class="r"><div style="flex:1"><div style="text-transform:capitalize">${wkl(d)}</div><div class="mut">${inn?'+'+fmt(inn)+' ':''}${out?'−'+fmt(out):''}</div></div><b class="${run<0?'bad':''}">${fmt(run)}</b></div>`}
  return blk('Esta semana (até '+dfmt(P.wk)+')',P.w)+blk('Até o fim do mês ('+dfmt(P.eom)+')',P.m)+(P.over?`<div class="c"><div class="mut">Já incluí ${fmt(P.over)} de contas atrasadas nas duas previsões.</div></div>`:'')+(P.pend?`<div class="c"><div class="mut">⚠️ ${P.pend} atendimento(s) de dias passados ainda sem baixa na agenda. Marque como atendido ou cancelado para a previsão ficar certa.</div></div>`:'')+`<div class="c"><h3>Dia a dia: saldo previsto (14 dias)</h3>${rows}</div>`},
 contas(){const s=[['acc','Contas'],['card','Cartões'],['loan','Empréstimos'],['coin','Coin / Pix']];return '<div class="seg" style="overflow-x:auto">'+s.map(x=>'<button class="'+(atab===x[0]?'on':'')+'" style="white-space:nowrap" onclick="atab=\''+x[0]+'\';draw()">'+x[1]+'</button>').join('')+'</div>'+(atab==='loan'||atab==='coin'?planView(atab):views[atab]())},
-more(){return '<div class="c">'+[['plan','🎯','Planejamento (orçamento e metas)'],['prev','🔮','Previsão de saldo'],['rep','📊','Relatórios'],['cats','🏷️','Categorias'],['exp','💾','Exportar backup (.json)'],['imp','📂','Importar backup (.json)'],['cor','🎨','Cor do aplicativo'],['theme','🌓','Tema (claro/escuro)'],['rst','🧨','Apagar todos os dados (formatar do zero)']].map(x=>'<div class="r" onclick="'+(x[0]==='theme'?'theme()':x[0]==='cor'?'cor()':x[0]==='exp'?'exportData()':x[0]==='imp'?'importData()':x[0]==='rst'?'resetAllData()':'tab=\''+x[0]+'\';draw()')+'"><div class="ic" style="background:var(--bg)">'+x[1]+'</div><div>'+(x[0]==='rst'?'<b class="bad">'+x[2]+'</b>':x[2])+'</div><span class="mut">›</span></div>').join('')+'</div>'}},
+more(){return '<div class="c">'+[['plan','🎯','Planejamento (orçamento e metas)'],['prev','🔮','Previsão de saldo'],['rep','📊','Relatórios'],['cats','🏷️','Categorias'],['exp','💾','Exportar backup (.json)'],['imp','📂','Importar backup (.json)'],['cor','🎨','Cor do aplicativo'],['theme','🌓','Tema (claro/escuro)'],['rst','🧨','Apagar todos os dados (formatar do zero)']].map(x=>'<div class="r" onclick="'+(x[0]==='theme'?'theme()':x[0]==='cor'?'cor()':x[0]==='exp'?'exportData()':x[0]==='imp'?'importData()':x[0]==='rst'?'resetAllData()':'tab=\''+x[0]+'\';draw()')+'"><div class="ic" style="background:var(--bg)">'+x[1]+'</div><div>'+(x[0]==='rst'?'<b class="bad">'+x[2]+'</b>':x[2])+'</div><span class="mut">›</span></div>').join('')+'</div>'},
 acc(){return '<div class="c">'+(S.acc.map(a=>'<div class="r"><div class="ic" style="background:var(--bg)">🏦</div><div>'+esc(a.name)+'</div><b>'+fmt(bal(a))+'</b><button class="x" onclick="delA(\''+a.id+'\')">✕</button></div>').join('')||'<span class="mut">Nenhuma conta.</span>')+'</div><button class="btn" onclick="newAcc()">+ Nova conta</button> <button class="btn o" onclick="addTx(\'t\')">Transferir</button>'},
 rep(){const by={};exp(cur).forEach(t=>by[t.cat]=(by[t.cat]||0)+t.v);const tot=sum(exp(cur))||1,ib={};inc(cur).forEach(t=>ib[t.cat]=(ib[t.cat]||0)+t.v);
  const blk=(h,o,t)=>'<div class="c"><h3>'+h+'</h3>'+(Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div style="padding:6px 0"><div style="display:flex;justify-content:space-between"><span>'+cat(k).ic+' '+esc(cat(k).n)+'</span><span>'+fmt(v)+' · '+Math.round(v/t*100)+'%</span></div><div class="bar"><i style="width:'+v/t*100+'%;background:'+col(k)+'"></i></div></div>').join('')||'<span class="mut">Sem dados.</span>')+'</div>';
@@ -305,7 +305,7 @@ function renderCliList(){
  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const q=norm(cliSearch);
  const list=S.cli.filter(c=>!q||norm(c.name).includes(q)||norm(c.phone).includes(q));
- box.innerHTML=list.map(c=>{const o=S.ag.filter(a=>a.cli===c.id&&a.st==='ok');return `<div class="r" onclick="cliMenu('${c.id}')">${avatar(c.name)}<div><div class="t">${esc(c.name)}</div><div class="mut">${o.length} atendimento(s)${c.phone?' · '+esc(c.phone):''}</div></div><b>${fmt(sum(o))}</b></div>`}).join('')||`<span class="mut">${q?'Nenhuma cliente encontrada para "'+esc(cliSearch)+'".':'Nenhuma cliente cadastrada.'}</span>`;
+ box.innerHTML=list.map(c=>{const o=S.ag.filter(a=>a.cli===c.id&&a.st==='ok');const b=cliBalance(c.id);const st=b.due>0?`<span class="bad">Falta ${fmt(b.due)}</span>`:b.credit>0?`<span class="ok">Crédito ${fmt(b.credit)}</span>`:fmt(sum(o));return `<div class="r" onclick="cliMenu('${c.id}')">${avatar(c.name)}<div><div class="t">${esc(c.name)}</div><div class="mut">${o.length} atendimento(s)${c.phone?' · '+esc(c.phone):''}</div></div><b>${st}</b></div>`}).join('')||`<span class="mut">${q?'Nenhuma cliente encontrada para "'+esc(cliSearch)+'".':'Nenhuma cliente cadastrada.'}</span>`;
 }
 function safeNum(v){const n=+v;return Number.isFinite(n)?n:0}
 function draw(){
@@ -329,8 +329,7 @@ function draw(){
   if(slEl)slEl.textContent='Saldo atual em contas';
   if(svEl)svEl.textContent=fmt(tb);
   if(spEl){
-   let pm=0;
-   try{pm=safeNum(prevCalc().m.proj)}catch(e){pm=0}
+   let pm=0;try{pm=safeNum(prevCalc().m.proj)}catch(e){pm=0}
    spEl.textContent=(pm<0?'⚠️ ':'📈 ')+'Previsto até o fim do mês: '+fmt(pm);
   }
   const navEl=$('#nav');
@@ -342,23 +341,17 @@ function draw(){
   }
  }catch(err){
   const vEl=$('#v');
-  if(vEl){
-   vEl.innerHTML='<div class="c"><h3>Erro ao carregar a tela</h3><div class="mut" style="margin-bottom:10px">'+esc(err&&err.message?err.message:String(err))+'</div><button class="btn" onclick="resetAllData()">Apagar dados e reiniciar</button></div>';
-  }
+  if(vEl)vEl.innerHTML='<div class="c"><h3>Erro ao carregar a tela</h3><div class="mut" style="margin-bottom:10px">'+esc(err&&err.message?err.message:String(err))+'</div><button class="btn" onclick="resetAllData()">Apagar dados e reiniciar</button></div>';
  }
 }
-window.addEventListener('error',ev=>{
- const vEl=$('#v');
- if(vEl&&!vEl.innerHTML.trim()){
-  vEl.innerHTML='<div class="c"><h3>Falha no script</h3><div class="mut">'+esc(ev.message||'Erro inesperado')+'</div></div>';
- }
-});
 function resetAllData(){
  if(!confirm('Apagar TODOS os dados (contas, lançamentos, cartões, agenda, clientes e serviços) e voltar do zero?'))return;
  if(!confirm('Tem certeza absoluta? Isso não pode ser desfeito. Faça um backup .json antes se precisar.'))return;
  S=def();
  S.plans=[];S.cli=[];S.svc=[];S.ag=[];
- try{localStorage.removeItem('fin')}catch(e){} document.body.classList.remove('lock');document.body.style.top='';
+ try{localStorage.removeItem('fin')}catch(e){}
+ document.body.classList.remove('lock');
+ document.body.style.top='';
  tab='home';gtab='day';atab='acc';ptab='bud';cur=today().slice(0,7);
  save();
  alert('Aplicativo formatado do zero.');
@@ -456,7 +449,7 @@ function agRows(l){return l.length?l.slice().sort((a,b)=>(a.date+a.time).localeC
  return `<div class="ap s-${a.st}" onclick="agMenu('${a.id}')"><div class="tm">${esc(a.time)}<small class="mut" style="display:block;font-weight:400">${endT(a)}</small></div>${avatar(cli(a.cli).name)}<div class="ib"><div class="t">${esc(cli(a.cli).name)}</div><div class="mut">${esc(svc(a.svc).name)}${svc(a.svc).dur?' · '+svc(a.svc).dur+' min':''}${subPay}${a.note?' · '+esc(a.note):''}</div></div><div class="vl"><b>${fmt(a.v)}</b>${badge}</div></div>`
 }).join(''):'<div class="empty"><div>✨</div>Dia livre<br><small>Toque em "Agendar horário" para marcar</small></div>'}
 function ticket(){const f=addD(today(),-90),o=S.ag.filter(a=>a.st==='ok'&&a.date>=f);if(o.length)return sum(o)/o.length;return S.svc.length?S.svc.reduce((s,x)=>s+x.price,0)/S.svc.length:0}
-function prevCalc(){const t=today(),e=new Date(+t.slice(0,4),+t.slice(5,7),0),eom=e.getFullYear()+'-'+String(e.getMonth()+1).padStart(2,'0')+'-'+String(e.getDate()).padStart(2,'0'),wk=addD(t,6);const dOk=x=>typeof (x&&x.date)==='string'&&x.date.length>=10;
+function prevCalc(){const t=today(),e=new Date(+t.slice(0,4),+t.slice(5,7),0),eom=e.getFullYear()+'-'+String(e.getMonth()+1).padStart(2,'0')+'-'+String(e.getDate()).padStart(2,'0'),wk=addD(t,6);
  const saldo=S.acc.reduce((s,a)=>s+bal(a),0),per=(u,cm)=>{
   const ag=sum(S.ag.filter(a=>a.st==='ag'&&a.date>=t&&a.date<=u)),rec=sum(S.tx.filter(x=>x.type==='r'&&!x.paid&&x.date<=u)),
   pag=sum(S.tx.filter(x=>x.type==='d'&&!x.paid&&!x.card&&x.date<=u))+(cm?sum(S.tx.filter(x=>x.card&&!x.paid&&x.date.slice(0,7)<=u.slice(0,7))):0);
